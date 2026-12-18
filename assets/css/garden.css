@@ -1,0 +1,272 @@
+/* Garden home page (mockup) — loaded after style.css */
+
+/* Soil: one base colour (the top layer); deeper layers get darker. The ?tune panel adjusts these.
+   Set on the body (not :root) so tuner changes on the body flow through to all four layers. */
+.garden-page {
+  --soil-h: 46;
+  --soil-s: 61%;
+  --soil-l: 80%;
+  --soil-1: hsl(var(--soil-h) var(--soil-s) var(--soil-l));
+  --soil-2: hsl(var(--soil-h) calc(var(--soil-s) * .9) calc(var(--soil-l) - 8%));
+  --soil-3: hsl(calc(var(--soil-h) - 2) calc(var(--soil-s) * .8) calc(var(--soil-l) - 18%));
+  --soil-4: hsl(calc(var(--soil-h) - 5) calc(var(--soil-s) * .55) calc(var(--soil-l) - 30%));
+}
+:root {
+  --root: #f6ecdc;
+  --root-ink: #8a6f5c;
+}
+
+/* ---------------------------------------------------------------- sky */
+/* All sky settings live here — the ?tune panel adjusts these same values live.
+   Fallback hex colours first for very old browsers. */
+.garden-page {
+  --sky-h: 186;            /* hue: 180 = teal, 200 = sky, 220 = blue */
+  --sky-s: 50%;            /* saturation */
+  --sky-l: 67%;            /* lightness */
+  --glow-l: 30%;           /* how much lighter the centre is */
+  --glow-w: 61%;           /* glow width (of the page) */
+  --glow-h: 640px;         /* glow height */
+  --grain: 0.7;            /* grain strength, 0 – 1 */
+  --sky-ink: #2b6e3f;      /* intro text colour */
+
+  position: relative;
+  background-color: #81cdd5;
+  background-color: hsl(var(--sky-h) var(--sky-s) var(--sky-l));
+  background-image: radial-gradient(ellipse var(--glow-w) var(--glow-h) at 50% 460px,
+    hsl(var(--sky-h) var(--sky-s) calc(var(--sky-l) + var(--glow-l))) 0%,
+    hsl(var(--sky-h) var(--sky-s) calc(var(--sky-l) + var(--glow-l)) / 0) 100%);
+  background-repeat: no-repeat;
+}
+/* Grain sits in its own layer so its strength can be changed with one number */
+.garden-page::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  opacity: var(--grain);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 .1  0 0 0 0 .2  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* No bar behind the header: the buttons float over the sky and the soil */
+.garden-page .site-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.garden-page { --home-ink: var(--sky-ink); }
+.garden-page .site-header .pill:not(.pill--solid) { background: rgba(255, 255, 255, .88); border-color: rgba(255, 255, 255, .9); }
+.garden-page .skip-link { background: var(--sky-ink); }
+
+/* ---------------------------------------------------------------- landing stage
+   --p goes 0 → 1 as you scroll through the stage (set by garden.js).
+   At 0: big intro text, smaller flowers. At 1: smaller text, full-size garden.
+   garden.js keeps the text centred between the header and the top of the flowers,
+   and fades it out as the soil comes up. */
+.garden-page {
+  --p: 0;
+  --s0: 0.86;             /* starting flower size (fraction of full) */
+  --garden-y: 98px;       /* starting flower offset; more = lower */
+  --garden-aspect: 1.739; /* width ÷ height of the desktop garden drawing */
+  --hero-x: 0px;          /* sideways nudge of the intro text (kept on screen by garden.js) */
+  --hero-y: 0px;          /* extra up/down nudge before you scroll */
+  --hero-gap: 15px;
+  --hero-w: 39.5em;
+  --hero-lh: 1.9;
+  --sky-room: 180px;      /* space kept above the full-size garden for the shrunken intro text */
+}
+@media (min-width: 641px) { .garden-page { --hero-title-size: 51px; --hero-sub-size: 21.5px; } }
+@media (max-width: 640px) { .garden-page { --s0: 0.6; --garden-y: 0px; --garden-aspect: 0.667; --hero-x: 0px; --hero-lh: 1.6; } }
+
+.stage { position: relative; }
+.js .stage { height: 200vh; height: 200svh; }
+.stage-inner { position: relative; }
+.js .stage-inner {
+  /* --hdr = sticky header height (set by garden.js) so the stage fills the rest of the screen */
+  position: sticky; top: var(--hdr, 68px);
+  height: calc(100vh - var(--hdr, 68px)); height: calc(100svh - var(--hdr, 68px));
+  overflow: hidden;
+}
+
+.garden-hero {
+  padding-top: clamp(20px, 6vh, 64px); text-align: center; position: relative; z-index: 2;
+}
+/* With JS: floats over the stage; garden.js sets the position, size and fade every frame */
+.js .garden-hero {
+  position: absolute; top: 0; left: 0; right: 0; padding-top: 0;
+  transform-origin: 50% 0;
+  transform: translate(var(--hero-tx, 0px), var(--hero-ty, 40px)) scale(var(--hero-scale, 1));
+  opacity: var(--hero-o, 1);
+  pointer-events: none;   /* never blocks hovering the flowers */
+  will-change: transform, opacity;
+}
+.garden-hero h1 {
+  font-size: var(--hero-title-size, clamp(46px, 7.4vw, 96px));
+  letter-spacing: -0.02em; color: var(--sky-ink);
+}
+.garden-hero p {
+  max-width: var(--hero-w, 40em); margin: var(--hero-gap, 18px) auto 0; color: var(--sky-ink);
+  font-size: var(--hero-sub-size, clamp(17px, 1.55vw, 22px)); line-height: var(--hero-lh, 1.5);
+  opacity: .9;
+}
+.garden-hero .hero-hint {
+  margin-top: calc(var(--hero-gap, 18px) + 6px); font-style: italic;
+  opacity: calc(.9 * var(--hint-o, 1));   /* garden.js fades this as you start scrolling */
+}
+
+/* The garden is drawn by JS; without it the soil section below still has everything. */
+.garden {
+  position: relative; display: none; margin: 0 auto;
+  width: min(100%, 1440px, calc((100vh - var(--hdr, 68px) - var(--sky-room, 180px)) * var(--garden-aspect)));
+  width: min(100%, 1440px, calc((100svh - var(--hdr, 68px) - var(--sky-room, 180px)) * var(--garden-aspect)));
+  padding: 0 clamp(8px, 2vw, 24px);
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--p)) * (20px + var(--garden-y, 0px)))) scale(calc(var(--s0) + (1 - var(--s0)) * var(--p)));
+  will-change: transform;
+}
+.js .garden { display: block; }
+/* Pinned to the bottom of the stage so it grows upward out of the ground */
+.js .stage-inner > .garden { position: absolute; left: 0; right: 0; bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  /* No scroll choreography: text, then the full garden, in normal flow */
+  .js .stage { height: auto; }
+  .js .stage-inner { position: relative; top: 0; height: auto; overflow: visible; }
+  .js .stage-inner > .garden { position: relative; }
+  .js .garden-hero { position: relative; padding-top: clamp(20px, 6vh, 64px); transform: none; opacity: 1; pointer-events: auto; }
+  .garden { transform: none; }
+}
+.garden svg { width: 100%; height: auto; overflow: visible; }
+
+.sparkle { fill: #ffffff; opacity: .9; }
+.ground-fill { fill: var(--soil-1); }
+.ground-edge { fill: none; stroke: #8a6f5c; stroke-width: 1.3; }
+.crown { fill: var(--root); stroke: var(--root-ink); stroke-width: 1; }
+.tufts path { fill: none; stroke: #8fa772; stroke-width: 1.6; stroke-linecap: round; }
+.dig-cue { font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: .14em; text-anchor: middle; fill: #8a6f5c; }
+
+.flower { cursor: default; outline: none; }
+.flower.is-link { cursor: pointer; }
+.sway {
+  transform-origin: 0 0;
+  animation: sway 8s ease-in-out infinite alternate;
+}
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.bloom { transform-box: fill-box; transform-origin: center; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.flower:hover .bloom, .flower:focus-visible .bloom { transform: scale(1.08) rotate(6deg); }
+.flower .focus-ring { opacity: 0; fill: none; pointer-events: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 5; }
+.flower:focus-visible .focus-ring { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .sway { animation: none; }
+  .bloom { transition: none; }
+}
+
+.flower-label {
+  font-family: var(--font); fill: var(--ink); text-anchor: middle; pointer-events: none;
+  paint-order: stroke; stroke: rgba(255, 255, 255, .78); stroke-width: 4px; stroke-linejoin: round;
+}
+.flower-label .title { font-weight: 600; }
+.flower-label .meta { fill: #3f4441; }
+.flower-label .soon { fill: #3f4441; font-style: italic; }
+
+/* ---------------------------------------------------------------- soil */
+.soil {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin-top: -2px; padding-bottom: 80px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--soil-1) 0%, var(--soil-2) 30%, var(--soil-3) 70%, var(--soil-4) 100%);
+}
+.roots-layer { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.roots-layer svg { display: block; }
+.roots path { fill: var(--root); stroke: var(--root-ink); stroke-width: 1; stroke-linejoin: round; opacity: .9; }
+
+.rhizome path { fill: none; stroke-linecap: round; transition: stroke .25s, opacity .25s; }
+.rhizome .rh-under { stroke: var(--root-ink); stroke-width: 5; }
+.rhizome .rh-over { stroke: var(--root); stroke-width: 3; }
+.rhizome circle { fill: var(--root-ink); }
+.rhizome-labels text {
+  font-family: var(--font); font-size: 13px; letter-spacing: .06em; fill: #5d4a3d;
+  paint-order: stroke; stroke: var(--soil-1); stroke-width: 4px; stroke-linejoin: round;
+  transition: fill .25s, opacity .25s;
+}
+.root-focus .rhizome, .root-focus .rhizome-labels g { opacity: .25; }
+.root-focus .rhizome.is-hot, .root-focus .rhizome-labels g { transition: opacity .25s; }
+.rhizome.is-hot { opacity: 1 !important; }
+.rhizome.is-hot .rh-over { stroke: #fff7e8; }
+.rhizome.is-hot .rh-under { stroke: #4b3a2f; }
+
+/* Space at the top of the soil for the root network */
+.root-net { height: var(--net, 440px); position: relative; }
+.root-net { display: none; }
+.js .root-net { display: block; }
+
+/* Pebble cards: organic radii, translucent so roots show through */
+.pebble {
+  background: rgba(255, 252, 246, .72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgba(138, 111, 92, .35);
+  border-radius: 46px 58px 40px 64px / 52px 44px 60px 48px;
+  padding: clamp(20px, 3vw, 34px);
+}
+.soil .section-label { color: #6b5545; }
+.soil .card-media { border-radius: 34px 46px 30px 50px / 40px 32px 48px 36px; }
+.soil .card .tag, .soil .card .year { color: #6b5545; }
+.soil .index-section { padding-top: 40px; }
+.soil .split-media img { border-radius: 48px 60px 42px 66px / 56px 46px 62px 50px; }
+.soil .prose { color: var(--ink); }
+.soil .pill { background: rgba(255, 252, 246, .8); border-color: rgba(138, 111, 92, .4); }
+.soil .pill--solid { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.garden-footer { margin-top: 0; border-top: 0; background: var(--soil-4); color: #3d2f26; }
+.garden-footer a { color: #3d2f26; }
+
+/* Plant markers */
+.marker { cursor: default; }
+a.marker { cursor: pointer; }
+.marker .stake { fill: #e2c596; stroke: #3b3436; stroke-width: 1.2; }
+.marker .board {
+  fill: #fffaf0; stroke: #3b3436; stroke-width: 1.3;
+  transition: fill .2s, transform .3s cubic-bezier(.2, .8, .2, 1);
+  transform-box: fill-box; transform-origin: center bottom;
+}
+.marker-text { font-family: var(--font); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.marker-text .title { font-weight: 600; }
+.marker-text .meta, .marker-text .soon { fill: #5b5653; }
+.marker-text .soon { font-style: italic; }
+.marker.is-hot .board, .marker:hover .board { fill: #fdebc8; }
+.flower.is-hot .bloom { transform: scale(1.08) rotate(6deg); }
+
+/* Photo preview on hover */
+.peek {
+  position: absolute; z-index: 5; pointer-events: none;
+  padding: 8px 8px 0; background: #fffaf0; border: 1.3px solid #3b3436;
+  border-radius: 22px 26px 20px 28px / 24px 20px 28px 22px;
+  box-shadow: 0 14px 30px rgba(18, 49, 63, .28);
+  opacity: 0; transform: translateY(10px) scale(.92) rotate(-2deg); transform-origin: 50% 100%;
+  transition: opacity .22s ease, transform .35s cubic-bezier(.2, .9, .25, 1.25);
+}
+.peek.is-on { opacity: 1; transform: none; }
+.peek img { display: block; width: 100%; height: auto; border-radius: 15px 18px 14px 19px; }
+.peek span { display: block; padding: 7px 4px 8px; font-size: 13px; font-weight: 600; text-align: center; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .peek { transition: opacity .15s; transform: none; } }
+
+/* Sky tuner panel (only shown with ?tune) */
+.tuner {
+  position: fixed; right: 16px; bottom: 16px; z-index: 100; width: min(290px, calc(100vw - 32px));
+  background: rgba(255, 252, 246, .96); color: var(--ink); border: 1.3px solid #3b3436; border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(18, 49, 63, .3); font-size: 14px;
+  max-height: calc(100vh - 32px); overflow: auto;
+}
+.tuner-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid #e7e0d4; }
+.tuner-x { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #cfc6b8; background: #fff; font: inherit; font-size: 16px; cursor: pointer; }
+.tuner.is-collapsed .tuner-body { display: none; }
+.tuner.is-collapsed .tuner-head { border-bottom: 0; }
+.tuner-body { padding: 4px 14px 14px; }
+.tuner-group { margin: 12px 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6b6560; }
+.tuner-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; margin: 6px 0; }
+.tuner-row label { font-weight: 500; }
+.tuner-row output { font-variant-numeric: tabular-nums; color: #6b6560; }
+.tuner-row input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: #12313f; margin: 2px 0 0; }
+.tuner-row--color input[type="color"] { grid-column: 1 / -1; width: 100%; height: 30px; padding: 0; border: 1px solid #cfc6b8; border-radius: 8px; background: #fff; cursor: pointer; }
+.tuner-swatch { margin-top: 10px; font-size: 12px; color: #6b6560; font-variant-numeric: tabular-nums; }
+.tuner-actions { display: flex; gap: 8px; margin-top: 10px; }
+.tuner-actions button {
+  flex: 1; min-height: 34px; border-radius: 999px; border: 1px solid #3b3436; background: #fff;
+  font: inherit; font-weight: 500; cursor: pointer;
+}
+.tuner-actions button:first-child { background: var(--ink); color: #fff; }
+.tuner-status { margin: 8px 0 0; font-size: 12px; color: #6b6560; min-height: 1em; }
+.tuner-copy { width: 100%; height: 120px; margin-top: 6px; font: 12px/1.4 ui-monospace, Consolas, monospace; }

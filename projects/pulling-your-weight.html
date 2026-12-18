@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulling Your Weight — Amber Leung</title>
+  <meta name="description" content="A mass-efficient device that maximizes impulse against a moving platen, driven only by an electric motor. 2026.">
+  <meta property="og:title" content="Pulling Your Weight — Amber Leung">
+  <meta property="og:image" content="https://amberaleung.github.io/portfolio/assets/img/pulling-your-weight/results-poster.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 0 7 3 9.5 5.5S30 13 29 18s-5 9-10 10-9-1-12-4-5-7-3-12S11 3 16 3z' fill='%23a9c08a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>:root { --accent: var(--sage); }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="pill pill--solid" href="../">Home</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="pill" href="../#projects">Work</a>
+        <a class="pill pill--text" href="../#about">About</a>
+        <a class="pill pill--text" href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project wrap">
+    <div class="project-grid">
+      <aside class="project-aside">
+        <a class="back-link" href="../#projects">← All work</a>
+        <h1>Pulling Your Weight</h1>
+        <dl class="facts">
+          <dt>Year</dt><dd>2026</dd>
+          <dt>Timeline</dt><dd>3 weeks</dd>
+        </dl>
+        <div class="aside-block">
+          <h2>Purpose</h2>
+          <p>To design a mass-efficient device that maximizes impulse against a platen that is moving at a constant velocity, using an electric motor as the only source of mechanical energy and under strict geometric constraints</p>
+        </div>
+        <div class="aside-block">
+          <h2>Skills</h2>
+          <ul class="threads-list">
+            <li><span class="skill-name">FEA</span><span class="arrow">→</span><span><a href="stamping-time.html">Stamping Time</a></span></li>
+            <li><span class="skill-name">mass optimization</span><span class="arrow">→</span><span><a href="hab-payloads.html">High Altitude Balloon Payloads</a></span></li>
+            <li><span class="skill-name">design for manufacturing</span><span class="arrow">→</span><span><a href="twen-tea.html">twen-tea</a></span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="project-main">
+        <figure>
+          <div class="gallery gallery--3">
+            <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/cad.webp" alt="CAD render of the device: a vertical frame with motor and pulley on a round base" width="420" height="483"></div>
+            <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/setup.webp" alt="Photo of the test machine with its moving platen" width="246" height="407"></div>
+            <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/constraints-sketch.webp" alt="Annotated sketch of the geometric constraints around the platen" width="507" height="530"></div>
+          </div>
+          <figcaption>Geometric constraints and physical setup</figcaption>
+        </figure>
+
+        <section class="step" aria-labelledby="pyw-1">
+          <div class="step-head">
+            <span class="step-num">01</span><span class="step-kicker">Challenge</span>
+            <h2 id="pyw-1">Translating rotational motion from the motor to a large vertical upwards force</h2>
+          </div>
+          <figure>
+            <div class="gallery gallery--3 gallery--keep">
+              <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/rack-pinion-1.webp" alt="Sketch of a rack and pinion concept" width="434" height="490" loading="lazy"></div>
+              <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/rack-pinion-2.webp" alt="Sketch of the rack and pinion on a frame" width="369" height="551" loading="lazy"></div>
+              <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/rack-pinion-3.webp" alt="Sketch of the rack and pinion with gear sizing" width="338" height="522" loading="lazy"></div>
+            </div>
+            <figcaption>Sketches and analysis of a rack and pinion system that should’ve quickly been disregarded with initial calculations on the required gear sizes</figcaption>
+          </figure>
+          <div class="lesson">
+            <h3>Lessons</h3>
+            <p><strong>Back-of-the-envelope calculations are invaluable in early-stage design</strong></p>
+            <p>Initial calculations revealed that matching the speed of the platen with gear ratios required an unmanufacturably small gear, forcing the pivot to a pulley system</p>
+          </div>
+        </section>
+
+        <section class="step" aria-labelledby="pyw-2">
+          <div class="step-head">
+            <span class="step-num">02</span><span class="step-kicker">Challenge</span>
+            <h2 id="pyw-2">Optimizing mass without compromising on factor of safety: buckling in the walls and supporting legs</h2>
+          </div>
+          <div class="gallery">
+            <figure>
+              <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/fbd.webp" alt="Free body diagrams of the wall and leg" width="413" height="377" loading="lazy"></div>
+              <figcaption>FBDs</figcaption>
+            </figure>
+            <figure>
+              <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/inverse-analysis.webp" alt="Hand calculations for inverse analysis of wall dimensions" width="616" height="279" loading="lazy"></div>
+              <figcaption>Inverse analysis</figcaption>
+            </figure>
+            <figure>
+              <div class="frame frame--pad"><img src="../assets/img/pulling-your-weight/fea-uniform.webp" alt="FEA stress plot showing uniform stress in the wall" width="291" height="225" loading="lazy"></div>
+              <figcaption>FEA — Uniform stress in wall, less opportunity for mass removal</figcaption>
+            </figure>
+            <figure>
+              <div class="frame frame--pad"><img src="../assets/img/pulling-your-weight/fea-varied.webp" alt="FEA stress plot showing a varied stress pattern" width="297" height="256" loading="lazy"></div>
+              <figcaption>FEA — Varied stress pattern, indicating mass can be removed from low-stress areas</figcaption>
+            </figure>
+          </div>
+          <div class="lesson">
+            <h3>Lessons</h3>
+            <p><strong>Simplicity is key:</strong> start with FBDs on simple shapes to determine where mass can be saved based on critical failure points</p>
+            <p>Inverse analysis should first be used to inform dimensions, before iterating using resource-intensive FEA</p>
+          </div>
+        </section>
+
+        <section class="step" aria-labelledby="pyw-3">
+          <div class="step-head">
+            <span class="step-num">03</span><span class="step-kicker">Challenge</span>
+            <h2 id="pyw-3">Optimizing mass without compromising on factor of safety: hardware selection</h2>
+          </div>
+          <figure>
+            <div class="gallery">
+              <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/shaft-materials-calcs.webp" alt="Hand calculations for shaft bending" width="293" height="490" loading="lazy"></div>
+              <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/shaft-materials-chart.webp" alt="Materials selection chart comparing candidate shaft materials" width="447" height="343" loading="lazy"></div>
+            </div>
+            <figcaption>Materials selection for shafts, minimizing mass and considering bending failure</figcaption>
+          </figure>
+          <figure>
+            <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/pulley-string.webp" alt="Calculations, a spool of fishing line, and a table of line strengths and diameters" width="921" height="392" loading="lazy"></div>
+            <figcaption>Geometric and strength constraints for pulley string selection</figcaption>
+          </figure>
+          <div class="lesson">
+            <h3>Lessons</h3>
+            <p><strong>Materials selection must take into account cost and manufacturability:</strong> e.g., steel was not optimal for the shafts but other materials were cost-prohibitive</p>
+            <p><strong>Hardware comes with considerations other than strength:</strong> e.g., the fishing line in the pulley needed to have a diameter smaller than ⅓ of the capstan to grip properly</p>
+          </div>
+        </section>
+
+        <section class="step" aria-labelledby="pyw-4">
+          <div class="step-head">
+            <span class="step-num">04</span><span class="step-kicker">Results</span>
+            <h2 id="pyw-4">Results!</h2>
+          </div>
+          <div class="gallery">
+            <figure>
+              <div class="frame">
+                <video controls playsinline preload="metadata" poster="../assets/img/pulling-your-weight/results-poster.webp" width="576" height="1024">
+                  <source src="../assets/video/pulling-your-weight-test.mp4" type="video/mp4">
+                  <a href="../assets/video/pulling-your-weight-test.mp4">Watch the test video</a>
+                </video>
+              </div>
+            </figure>
+            <figure>
+              <div class="frame frame--white frame--pad"><img src="../assets/img/pulling-your-weight/results-graph.webp" alt="Force versus displacement graph: force rises to about 100 newtons and holds steady until the end of travel. Mass 203 g, impulse 974 N·s." width="1042" height="793" loading="lazy"></div>
+              <figcaption>Force maintained throughout displacement, maximizing impulse</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="More projects">
+          <a href="ecocool.html"><small>Previous</small><span>← EcoCool</span></a>
+          <a class="next" href="stamping-time.html"><small>Next project</small><span>Stamping Time →</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Amber Leung</span>
+      <a href="../#contact">Get in touch</a>
+    </div>
+  </footer>
+</body>
+</html>

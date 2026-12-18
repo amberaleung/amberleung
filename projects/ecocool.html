@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoCool — Amber Leung</title>
+  <meta name="description" content="Designing wearable cooling for outdoor workers: a test rig to measure nitinol’s elastocaloric cooling. Present.">
+  <meta property="og:title" content="EcoCool — Amber Leung">
+  <meta property="og:image" content="https://amberaleung.github.io/portfolio/assets/img/ecocool/rig-poster.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 0 7 3 9.5 5.5S30 13 29 18s-5 9-10 10-9-1-12-4-5-7-3-12S11 3 16 3z' fill='%23a9c08a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>:root { --accent: var(--sage); }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="pill pill--solid" href="../">Home</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="pill" href="../#projects">Work</a>
+        <a class="pill pill--text" href="../#about">About</a>
+        <a class="pill pill--text" href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project wrap">
+    <div class="project-grid">
+      <aside class="project-aside">
+        <a class="back-link" href="../#projects">← All work</a>
+        <h1>EcoCool</h1>
+        <dl class="facts">
+          <dt>Year</dt><dd>Present</dd>
+        </dl>
+        <div class="aside-block">
+          <h2>Purpose</h2>
+          <p>Develop a wearable cooling device for outdoor workers as extreme heat becomes more common. My current work focuses on validating the potential of different cooling solutions to inform further investment in product development.</p>
+        </div>
+        <div class="aside-block">
+          <h2>Skills</h2>
+          <ul class="threads-list">
+            <li><span class="skill-name">prototyping</span><span class="arrow">→</span><span><a href="stamping-time.html">Stamping Time</a>, <a href="sustainable-jacket-filling.html">Sustainable Jacket Filling</a></span></li>
+            <li><span class="skill-name">testing and data collection</span><span class="arrow">→</span><span><a href="hab-payloads.html">High Altitude Balloon Payloads</a>, <a href="sustainable-jacket-filling.html">Sustainable Jacket Filling</a></span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="project-main">
+        <section class="step" aria-labelledby="eco-1">
+          <div class="step-head">
+            <span class="step-num">01</span><span class="step-kicker">Challenge</span>
+            <h2 id="eco-1">An easy-to-use, reliable test rig for nitinol</h2>
+          </div>
+          <p class="step-text">One concept I have been investigating is nitinol, which heats and cools according to the elastocaloric effect. The goal is to create an easy-to-use, reliable test rig to collect temperature change data at various strains, as existing research is limited.</p>
+          <div class="gallery gallery--wide">
+            <figure>
+              <div class="frame">
+                <video controls playsinline preload="metadata" poster="../assets/img/ecocool/rig-poster.webp" width="1280" height="720">
+                  <source src="../assets/video/ecocool-test-rig.mp4" type="video/mp4">
+                  <a href="../assets/video/ecocool-test-rig.mp4">Watch the test rig video</a>
+                </video>
+              </div>
+              <figcaption>Early test rig to investigate how the linear actuator bends the material; learned that the 3D printed material holder needs clearance so samples can be accessed easily</figcaption>
+            </figure>
+            <figure>
+              <div class="frame frame--white frame--pad"><img src="../assets/img/ecocool/holder-cad.webp" alt="CAD model of the hexagonal 3D-printed material holder" width="416" height="467" loading="lazy"></div>
+              <figcaption>Final, parameterized design, easily adjusted for different sizes of nitinol</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="step" aria-labelledby="eco-2">
+          <div class="step-head">
+            <span class="step-num">02</span><span class="step-kicker">Results</span>
+            <h2 id="eco-2">Recording temperature changes</h2>
+          </div>
+          <div class="gallery gallery--narrow">
+            <figure>
+              <div class="frame">
+                <video controls playsinline preload="metadata" poster="../assets/img/ecocool/ir-poster.webp" width="720" height="1280">
+                  <source src="../assets/video/ecocool-ir-camera.mp4" type="video/mp4">
+                  <a href="../assets/video/ecocool-ir-camera.mp4">Watch the IR camera video</a>
+                </video>
+              </div>
+              <figcaption>Recorded temperature changes; IR camera was determined to be the most reliable vs. thermocouples through testing, which revealed that thermocouples were difficult to connect to the bending material surface and its mass alters the temperature readings on small nitinol strips.</figcaption>
+            </figure>
+          </div>
+          <p class="step-text">I measured a 2 degree Celsius temperature change at 5% strain, a promising cooling effect from little movement.</p>
+        </section>
+
+        <section class="step" aria-labelledby="eco-3">
+          <div class="step-head">
+            <span class="step-num">03</span><span class="step-kicker">Present</span>
+            <h2 id="eco-3">Prototyping wearables incorporating nitinol to take advantage of the elastocaloric effect</h2>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="More projects">
+          <a class="next" href="pulling-your-weight.html"><small>Next project</small><span>Pulling Your Weight →</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Amber Leung</span>
+      <a href="../#contact">Get in touch</a>
+    </div>
+  </footer>
+</body>
+</html>

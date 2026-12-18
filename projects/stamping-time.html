@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stamping Time — Amber Leung</title>
+  <meta name="description" content="A kinetic clock that records the passing of time on one continuous loop of paper. 2025.">
+  <meta property="og:title" content="Stamping Time — Amber Leung">
+  <meta property="og:image" content="https://amberaleung.github.io/portfolio/assets/img/stamping-time/hero.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 0 7 3 9.5 5.5S30 13 29 18s-5 9-10 10-9-1-12-4-5-7-3-12S11 3 16 3z' fill='%23d095aa'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>:root { --accent: var(--rose); }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="pill pill--solid" href="../">Home</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="pill" href="../#projects">Work</a>
+        <a class="pill pill--text" href="../#about">About</a>
+        <a class="pill pill--text" href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project wrap">
+    <div class="project-grid">
+      <aside class="project-aside">
+        <a class="back-link" href="../#projects">← All work</a>
+        <h1>Stamping Time</h1>
+        <dl class="facts">
+          <dt>Year</dt><dd>2025</dd>
+          <dt>Timeline</dt><dd>7 weeks</dd>
+          <dt>Processes</dt>
+          <dd><ul><li>3D Printing</li><li>Laser Cutting</li><li>CAD</li><li>Finite Element Analysis</li></ul></dd>
+        </dl>
+        <div class="aside-block">
+          <h2>Purpose</h2>
+          <p>Reimagine how we record the passing of time. One continuous loop of paper slowly gets filled with ink as seconds tick by.</p>
+        </div>
+        <div class="aside-block">
+          <h2>Skills</h2>
+          <ul class="threads-list">
+            <li><span class="skill-name">FEA</span><span class="arrow">→</span><span><a href="pulling-your-weight.html">Pulling Your Weight</a></span></li>
+            <li><span class="skill-name">modular design</span><span class="arrow">→</span><span><a href="hab-payloads.html">High Altitude Balloon Payloads</a></span></li>
+            <li><span class="skill-name">prototyping</span><span class="arrow">→</span><span><a href="sustainable-jacket-filling.html">Sustainable Jacket Filling</a>, <a href="ecocool.html">EcoCool</a></span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="project-main">
+        <figure>
+          <div class="gallery gallery--3 gallery--keep">
+            <div class="frame"><img src="../assets/img/stamping-time/hero.webp" alt="Stamping Time: laser-cut gears and a loop of paper on a clear acrylic frame" width="668" height="960"></div>
+            <div class="frame"><img src="../assets/img/stamping-time/front.webp" alt="Front view of the mechanism with its weight and gear train" width="702" height="960"></div>
+            <div class="frame"><img src="../assets/img/stamping-time/side.webp" alt="Side view showing the layered acrylic frame" width="702" height="960"></div>
+          </div>
+        </figure>
+
+        <section class="step" aria-labelledby="stamp-0">
+          <div class="step-head">
+            <span class="step-num">00</span><span class="step-kicker">Overview</span>
+            <h2 id="stamp-0">Design process</h2>
+          </div>
+          <div class="gallery gallery--narrow">
+            <figure>
+              <div class="frame">
+                <video controls playsinline preload="metadata" poster="../assets/img/stamping-time/video-poster.webp" width="406" height="720">
+                  <source src="../assets/video/stamping-time.mp4" type="video/mp4">
+                  <a href="../assets/video/stamping-time.mp4">Watch Stamping Time run</a>
+                </video>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <figure>
+          <div class="frame"><img src="../assets/img/stamping-time/parts.webp" alt="Flat lay of prototype parts: red, white and wooden gears, shafts, plywood frame pieces and a strip of sandpaper" width="960" height="927" loading="lazy"></div>
+          <figcaption><ul class="notes"><li>Experiments with friction fit PLA shafts. Ultimately found that they loosened over time, and instead put PLA caps over hardware for a more seamless look while maintaining sturdiness.</li><li>So. Many. Gears. Iterations to find the right d-shaft tolerancing, teeth ratios, thicknesses, etc.</li><li>Sandpaper, used to simulate the paper moving with the pulleys - one of many instances of using what we had on hand.</li><li>Laser cut plywood (cheap) before pivoting to acrylic (more $$), to better showcase mechanisms</li></ul></figcaption>
+        </figure>
+
+        <section class="step" aria-labelledby="stamp-1">
+          <div class="step-head">
+            <span class="step-num">01</span><span class="step-kicker">Challenge</span>
+            <h2 id="stamp-1">Creating seamless transformations of motion</h2>
+          </div>
+          <div class="gallery gallery--keep">
+            <div class="frame frame--white frame--pad"><img src="../assets/img/stamping-time/sketch-1.webp" alt="Annotated sketch of the paper loop, pulleys and an actuator catching the weight" width="538" height="451" loading="lazy"></div>
+            <div class="frame frame--white frame--pad"><img src="../assets/img/stamping-time/sketch-2.webp" alt="Annotated sketch of a gear train with a pendulum and escapement" width="642" height="451" loading="lazy"></div>
+            <div class="frame frame--white frame--pad"><img src="../assets/img/stamping-time/sketch-3.webp" alt="Sketch of a linkage turning a pendulum's oscillation and a falling weight into rotation" width="514" height="417" loading="lazy"></div>
+            <div class="frame frame--white frame--pad"><img src="../assets/img/stamping-time/sketch-4.webp" alt="Sketch of an arrangement of gears around a central escapement" width="556" height="453" loading="lazy"></div>
+          </div>
+          <div class="lesson">
+            <h3>Lessons</h3>
+            <p>Rapid prototyping is your best friend - print pieces with different tolerancing, save unused parts for later, start with cheap materials</p>
+            <p>When working in a team, break your project into modular parts for efficient collaboration: work to each other’s strengths to prevent delays to the project</p>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="More projects">
+          <a href="pulling-your-weight.html"><small>Previous</small><span>← Pulling Your Weight</span></a>
+          <a class="next" href="twen-tea.html"><small>Next project</small><span>twen-tea →</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Amber Leung</span>
+      <a href="../#contact">Get in touch</a>
+    </div>
+  </footer>
+</body>
+</html>

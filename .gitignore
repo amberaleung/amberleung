@@ -1,0 +1,6 @@
+# Source decks and OS clutter stay out of the published site
+*.pptx
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/
