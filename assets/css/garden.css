@@ -52,7 +52,8 @@
 .garden-page .skip-link { background: var(--sky-ink); }
 
 /* ---------------------------------------------------------------- landing stage
-   --p goes 0 → 1 as you scroll through the stage (set by garden.js).
+   As you scroll through the stage, garden.js sets the garden and text transforms directly;
+   the CSS below is the starting state (p = 0) and the no-JavaScript fallback.
    At 0: big intro text, smaller flowers. At 1: smaller text, full-size garden.
    garden.js keeps the text centred between the header and the top of the flowers,
    and fades it out as the soil comes up. */
@@ -144,6 +145,7 @@
   animation: sway 8s ease-in-out infinite alternate;
 }
 @keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.is-scrolling .sway { animation-play-state: paused; }   /* set by garden.js while scrolling */
 .bloom { transform-box: fill-box; transform-origin: center; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .flower:hover .bloom, .flower:focus-visible .bloom { transform: scale(1.08) rotate(6deg); }
 .flower .focus-ring { opacity: 0; fill: none; pointer-events: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 5; }

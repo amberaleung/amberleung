@@ -492,6 +492,7 @@
       mode = m;
       safe(function () { buildGarden(garden, mode); });
       lastW = 0; renderRoots();
+      geo = null;                                       // new drawing: re-measure before the next frame
     }
     function renderRoots() {
       if (!soil || !rootsHolder) return;
@@ -506,66 +507,88 @@
     }
     function schedule() { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderRoots); }
 
-    // Scroll choreography: --p = how far through the landing stage you've scrolled (0 → 1).
-    // The intro text shrinks with --p, stays centred between the header and the top of the
-    // flowers, and fades out as the soil rises (gone once the soil fills the bottom quarter).
+    // Scroll choreography: p = how far through the landing stage you've scrolled (0 → 1).
+    // The garden grows and rises; the intro text shrinks, stays centred between the header and
+    // the top of the flowers, and fades out as the soil rises (gone once the soil fills the
+    // bottom quarter of the screen).
+    // Performance: everything is measured once (on load, resize, font load, redraw or a tuner
+    // change), so each scroll frame does a single layout read and then only writes transforms
+    // and opacity on two elements, which the browser can hand straight to the GPU.
     var stage = document.getElementById("stage");
+    var gardenBox = garden.parentNode;                 // the element that is scaled
     var hero = document.querySelector(".garden-hero");
+    var hint = hero && hero.querySelector(".hero-hint");
+    var sub = hero && hero.querySelector("p");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var header = document.querySelector(".site-header");
-    var lastP = -1, ticking = false, hdr = -1;
+    var geo = null, lastKey = "", lastP = -1, ticking = false;
     var HERO_END = 0.55;   // text size at the end of the stage, before it's squeezed to fit
     var GAP = 16;          // breathing room above and below the text
-    function cssPx(name) { return parseFloat(getComputedStyle(document.body).getPropertyValue(name)) || 0; }
+    function cssNum(name, fallback) { var v = parseFloat(getComputedStyle(document.body).getPropertyValue(name)); return isNaN(v) ? fallback : v; }
     function clamp01(x) { return Math.min(1, Math.max(0, x)); }
+    function measure() {
+      var h = header ? header.offsetHeight : 0;
+      document.body.style.setProperty("--hdr", h + "px");   // sticky header: the stage pins just below it
+      var prev = gardenBox.style.transform;
+      gardenBox.style.transform = "none";                   // measure the garden at full size
+      var gb = gardenBox.getBoundingClientRect(), top = Infinity;
+      garden.querySelectorAll(".bloom").forEach(function (b) { top = Math.min(top, b.getBoundingClientRect().top); });
+      gardenBox.style.transform = prev;
+      var inner = hero.parentNode;
+      geo = {
+        hdr: h, innerH: inner.clientHeight, innerW: inner.clientWidth, gardenH: gb.height,
+        bloomTop: isFinite(top) ? top - gb.top : gb.height * 0.5,   // highest bloom, down from the garden's top
+        natH: hero.offsetHeight, natW: sub ? sub.offsetWidth : hero.offsetWidth,
+        s0: cssNum("--s0", 0.86), gy: cssNum("--garden-y", 0), heroY: cssNum("--hero-y", 0), heroX: cssNum("--hero-x", 0)
+      };
+      lastKey = "";
+    }
     function updateP() {
       ticking = false;
-      if (!stage || reduce) return;
-      var h = header ? header.offsetHeight : 0;          // sticky header: the stage pins just below it
-      if (h !== hdr) { hdr = h; document.body.style.setProperty("--hdr", h + "px"); }
-      var vh = window.innerHeight;
-      var r = stage.getBoundingClientRect();
-      var span = r.height - (vh - h);
-      var p = span > 0 ? clamp01((h - r.top) / span) : 1;
-      if (Math.abs(p - lastP) >= 0.001) {
-        lastP = p;
-        document.body.style.setProperty("--p", p.toFixed(3));
-        if (peek) peek.classList.remove("is-on");        // don't leave a preview floating mid-scroll
-      }
-      if (!hero) return;
+      if (!stage || !hero || reduce) return;
       try {
-        var inner = hero.parentNode.getBoundingClientRect();
-        // Top of the highest flower, relative to the top of the stage (reads the current scale)
-        var top = Infinity;
-        garden.querySelectorAll(".bloom").forEach(function (b) { top = Math.min(top, b.getBoundingClientRect().top); });
-        var flowerTop = isFinite(top) ? top - inner.top : inner.height * 0.5;
-        var natH = hero.offsetHeight;                    // untransformed size of the text block
-        var sub = hero.querySelector("p");
-        var natW = sub ? sub.offsetWidth : hero.offsetWidth;
+        if (!geo) measure();
+        var vh = window.innerHeight, h = geo.hdr;
+        var r = stage.getBoundingClientRect();              // the only layout read per frame, before any writes
+        var span = r.height - (vh - h);
+        var p = span > 0 ? clamp01((h - r.top) / span) : 1;
+        var fade = clamp01((vh - r.bottom) / (vh * 0.25));
+        var key = p.toFixed(4) + "|" + fade.toFixed(3);
+        if (key === lastKey) return;
+        lastKey = key;
+        if (peek && p !== lastP) peek.classList.remove("is-on");   // don't leave a preview floating mid-scroll
+        lastP = p;
+
+        // Garden: pinned at the bottom, grows from its starting size and rises
+        var gs = geo.s0 + (1 - geo.s0) * p, gty = (1 - p) * (20 + geo.gy);
+        gardenBox.style.transform = "translateY(" + gty.toFixed(1) + "px) scale(" + gs.toFixed(4) + ")";
+
+        // Intro text: centred in the space above the highest bloom
+        var flowerTop = geo.innerH - (geo.gardenH - geo.bloomTop) * gs + gty;
         var avail = Math.max(40, flowerTop - GAP * 2);
-        var scale = Math.max(0.3, Math.min(1 - (1 - HERO_END) * p, avail / natH));
-        var ty = GAP + (avail - natH * scale) / 2 + (1 - p) * cssPx("--hero-y");
-        // Sideways nudge, limited so the text never runs off the screen
-        var room = Math.max(0, inner.width / 2 - 16 - (natW * scale) / 2);
-        var tx = Math.max(-room, Math.min(room, cssPx("--hero-x")));
-        // Fade: starts when the soil line enters the screen, gone when it's a quarter of the way up
-        var soilTop = r.bottom;
-        var fade = clamp01((vh - soilTop) / (vh * 0.25));
-        hero.style.setProperty("--hero-scale", scale.toFixed(4));
-        hero.style.setProperty("--hero-ty", ty.toFixed(1) + "px");
-        hero.style.setProperty("--hero-tx", tx.toFixed(1) + "px");
-        hero.style.setProperty("--hero-o", (1 - fade).toFixed(3));
-        hero.style.setProperty("--hint-o", clamp01(1 - p / 0.35).toFixed(3));   // hint fades slowly as you start scrolling
+        var scale = Math.max(0.3, Math.min(1 - (1 - HERO_END) * p, avail / geo.natH));
+        var ty = GAP + (avail - geo.natH * scale) / 2 + (1 - p) * geo.heroY;
+        var room = Math.max(0, geo.innerW / 2 - 16 - (geo.natW * scale) / 2);   // sideways nudge stays on screen
+        var tx = Math.max(-room, Math.min(room, geo.heroX));
+        hero.style.transform = "translate(" + tx.toFixed(1) + "px, " + ty.toFixed(1) + "px) scale(" + scale.toFixed(4) + ")";
+        hero.style.opacity = (1 - fade).toFixed(3);
+        if (hint) hint.style.opacity = (0.9 * clamp01(1 - p / 0.35)).toFixed(3);   // fades slowly as you start scrolling
       } catch (e) { /* leave the text where CSS puts it */ }
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(updateP); } }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    window.addEventListener("garden:tune", onScroll);   // tuner sliders
-    updateP();
-
-    renderGarden(); onScroll();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mode = null; renderGarden(); onScroll(); });
+    function remeasure() { geo = null; onScroll(); }
+    // Pause the flowers' sway while scrolling, so the garden isn't redrawn on every frame
+    var docEl = document.documentElement, swayTimer = 0;
+    function pauseSway() {
+      if (!docEl.classList.contains("is-scrolling")) docEl.classList.add("is-scrolling");
+      clearTimeout(swayTimer);
+      swayTimer = setTimeout(function () { docEl.classList.remove("is-scrolling"); }, 200);
+    }
+    window.addEventListener("scroll", function () { pauseSway(); onScroll(); }, { passive: true });
+    window.addEventListener("resize", remeasure);
+    window.addEventListener("garden:tune", remeasure);  // tuner sliders
+    renderGarden(); remeasure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mode = null; renderGarden(); remeasure(); });
     if (mq) { if (mq.addEventListener) mq.addEventListener("change", renderGarden); else if (mq.addListener) mq.addListener(renderGarden); }
     if (window.ResizeObserver && soil) new ResizeObserver(schedule).observe(soil);
     else window.addEventListener("resize", schedule);
